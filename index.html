@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRICEORA | Smart Data Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">PRICE<span>ORA</span></div>
+
+    <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#data">البيانات</a>
+        <a href="#about">عن المنصة</a>
+    </nav>
+
+    <button class="admin-btn" onclick="openLogin()">لوحة الإدارة ⚙</button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="badge">SMART DATA PLATFORM</span>
+
+        <h1>
+            اكتشف البيانات<br>
+            <span>بطريقة أذكى</span>
+        </h1>
+
+        <p>
+            منصة PRICEORA لتنظيم وعرض البيانات والأسعار
+            بطريقة احترافية وسهلة الاستخدام.
+        </p>
+
+        <a href="#data" class="main-btn">استكشف البيانات ←</a>
+    </div>
+
+    <div class="hero-card">
+        <div class="card-icon">📊</div>
+        <h2>PRICEORA</h2>
+        <p>Smart Data Management</p>
+        <div class="line"></div>
+        <div class="stats">
+            <div>
+                <strong id="heroCount">0</strong>
+                <small>بيانات</small>
+            </div>
+            <div>
+                <strong>24/7</strong>
+                <small>متاح دائماً</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="data-section" id="data">
+
+    <div class="section-title">
+        <span>OUR DATABASE</span>
+        <h2>استكشف البيانات</h2>
+        <p>جميع البيانات المتاحة في منصة PRICEORA</p>
+    </div>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="ابحث عن البيانات..."
+            oninput="renderData()"
+        >
+
+        <select id="categoryFilter" onchange="renderData()">
+            <option value="all">كل التصنيفات</option>
+        </select>
+    </div>
+
+    <div class="data-grid" id="dataGrid"></div>
+
+    <div id="emptyMessage" class="empty">
+        لا توجد بيانات متاحة حالياً.
+    </div>
+
+</section>
+
+<section class="about" id="about">
+    <h2>لماذا PRICEORA؟</h2>
+
+    <div class="about-grid">
+
+        <div class="about-card">
+            <span>⚡</span>
+            <h3>سرعة الوصول</h3>
+            <p>ابحث عن البيانات التي تحتاجها بسهولة.</p>
+        </div>
+
+        <div class="about-card">
+            <span>🔒</span>
+            <h3>تنظيم البيانات</h3>
+            <p>عرض البيانات بطريقة منظمة وواضحة.</p>
+        </div>
+
+        <div class="about-card">
+            <span>📈</span>
+            <h3>تحديث مستمر</h3>
+            <p>إمكانية إضافة وتحديث البيانات بسهولة.</p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="logo">PRICE<span>ORA</span></div>
+    <p>© 2026 PRICEORA. All Rights Reserved.</p>
+</footer>
+
+
+<!-- LOGIN MODAL -->
+
+<div class="modal" id="loginModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeLogin()">×</span>
+
+        <h2>ADMIN LOGIN</h2>
+        <p>تسجيل الدخول إلى لوحة الإدارة</p>
+
+        <input id="adminUsername" placeholder="اسم المستخدم">
+
+        <input id="adminPassword" type="password"
+        placeholder="كلمة المرور">
+
+        <button onclick="login()">تسجيل الدخول</button>
+
+        <p id="loginError"></p>
+
+    </div>
+
+</div>
+
+
+<!-- ADMIN DASHBOARD -->
+
+<div class="dashboard" id="dashboard">
+
+    <aside class="sidebar">
+
+        <h2>PRICE<span>ORA</span></h2>
+
+        <p class="admin-label">ADMIN PANEL</p>
+
+        <button onclick="showPage('overview')">📊 الرئيسية</button>
+
+        <button onclick="showPage('manage')">📁 إدارة البيانات</button>
+
+        <button onclick="showPage('add')">➕ إضافة بيانات</button>
+
+        <button onclick="logout()">🚪 تسجيل الخروج</button>
+
+    </aside>
+
+
+    <main class="admin-main">
+
+        <div class="admin-top">
+            <h2>لوحة التحكم</h2>
+            <button onclick="logout()">خروج</button>
+        </div>
+
+
+        <!-- OVERVIEW -->
+
+        <section id="overview" class="admin-page">
+
+            <h2>مرحباً بك في لوحة الإدارة 👋</h2>
+
+            <div class="dashboard-stats">
+
+                <div class="stat-card">
+                    <span>إجمالي البيانات</span>
+                    <h2 id="totalData">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>عدد التصنيفات</span>
+                    <h2 id="totalCategories">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>حالة الموقع</span>
+                    <h2 class="online">ONLINE</h2>
+                </div>
+
+            </div>
+
+            <h3>آخر البيانات المضافة</h3>
+
+            <div id="recentData"></div>
+
+        </section>
+
+
+        <!-- MANAGE -->
+
+        <section id="manage" class="admin-page hidden">
+
+            <h2>إدارة البيانات</h2>
+
+            <div id="manageList"></div>
+
+        </section>
+
+
+        <!-- ADD -->
+
+        <section id="add" class="admin-page hidden">
+
+            <h2 id="formTitle">إضافة بيانات جديدة</h2>
+
+            <div class="admin-form">
+
+                <input id="dataName" placeholder="اسم البيانات">
+
+                <input id="dataCategory" placeholder="التصنيف">
+
+                <input id="dataPrice" type="number" min="0"
+                placeholder="السعر">
+
+                <input id="dataTag" placeholder="علامة مميزة (اختياري)">
+
+                <textarea id="dataDescription"
+                placeholder="وصف البيانات"></textarea>
+
+                <button onclick="saveData()">حفظ البيانات</button>
+
+                <button class="cancel-btn" onclick="resetForm()">
+                    إلغاء
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
